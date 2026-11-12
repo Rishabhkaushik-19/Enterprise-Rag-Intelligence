@@ -39,5 +39,8 @@ data/
 
 
 # Local uploaded documents
-app/data/raw/
-app/data/processed/
+app/data/raw/*
+app/data/processed/*
+
+# Qdrant database 
+qdrant_storage/
