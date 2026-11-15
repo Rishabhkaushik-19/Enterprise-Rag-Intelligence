@@ -2,7 +2,7 @@
 from app.embeddings.encoder import EmbeddingService
 from app.vectorstore.qdrant_store import QdrantStore
 
-from retrieval import (
+from app.retrieval import (
     DenseRetriever,
     SparseRetriever,
     HybridRetriever,

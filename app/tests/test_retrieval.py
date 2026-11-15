@@ -4,9 +4,9 @@ import pytest
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct
 
-from retrieval.sparse import SparseRetriever
-from retrieval.hybrid import HybridRetriever
-from retrieval.rerank import Reranker
+from app.retrieval.sparse import SparseRetriever
+from app.retrieval.hybrid import HybridRetriever
+from app.retrieval.rerank import Reranker
 
 
 COLLECTION = "retrieval_test"
