@@ -45,3 +45,6 @@ app/data/processed/*
 # Qdrant database 
 qdrant_storage/
 evaluation_report.json
+
+# Uploaded documents
+app/data/raw/uploads/
