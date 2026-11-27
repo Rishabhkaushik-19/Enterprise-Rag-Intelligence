@@ -4,191 +4,280 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Enterprise RAG Intelligence</title>
-
     <link rel="stylesheet" href="/css/style.css">
     <script src="/js/app.js" defer></script>
 </head>
-
 <body>
+<div class="app-layout">
 
-    <div class="app-layout">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">R</div>
+            <div>
+                <h2>RAG Intelligence</h2>
+                <span>Knowledge Platform</span>
+            </div>
+        </div>
 
-        <aside class="sidebar">
+        <p class="nav-label">WORKSPACE</p>
 
-            <div class="brand">
-                <div class="brand-icon">R</div>
+        <nav>
+            <button class="nav-item active" data-page="overview">
+                <span>◈</span> Overview
+            </button>
+            <button class="nav-item" data-page="documents">
+                <span>▤</span> Documents
+            </button>
+            <button class="nav-item" data-page="chat">
+                <span>✧</span> AI Workspace
+            </button>
+            <p class="nav-label second-label">ANALYTICS</p>
+            <button class="nav-item" data-page="evaluation">
+                <span>▥</span> Evaluation Lab
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-card">
+                <div class="system-heading">
+                    <span class="status-dot"></span>
+                    System status
+                </div>
+                <p id="system-status">Checking connection...</p>
+            </div>
+            <div class="profile">
+                <div class="avatar">RK</div>
                 <div>
-                    <h2>RAG Intelligence</h2>
-                    <span>Knowledge Platform</span>
+                    <strong>Workspace</strong>
+                    <span>Administrator</span>
                 </div>
             </div>
+        </div>
+    </aside>
 
-            <div class="nav-section">
-                <p class="nav-label">WORKSPACE</p>
-
-                <a href="/" class="nav-item active">
-                    <span>◈</span> Overview
-                </a>
-
-                <a href="#" class="nav-item disabled">
-                    <span>▤</span> Documents
-                    <small>Coming soon</small>
-                </a>
-
-                <a href="#" class="nav-item disabled">
-                    <span>✧</span> AI Assistant
-                    <small>Coming soon</small>
-                </a>
-
-                <p class="nav-label second-label">ANALYTICS</p>
-
-                <a href="#" class="nav-item disabled">
-                    <span>▥</span> Evaluation
-                    <small>Coming soon</small>
-                </a>
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb" id="breadcrumb">Workspace / Overview</p>
             </div>
+            <span class="environment">LOCAL ENVIRONMENT</span>
+        </header>
 
-            <div class="sidebar-bottom">
-                <div class="system-card">
-                    <div class="system-heading">
-                        <span class="status-dot"></span>
-                        System status
-                    </div>
-                    <p id="system-status">Checking connection...</p>
-                </div>
+        <div class="page-content">
 
-                <div class="profile">
-                    <div class="avatar">RK</div>
-                    <div>
-                        <strong>Workspace</strong>
-                        <span>Administrator</span>
-                    </div>
-                </div>
-            </div>
-
-        </aside>
-
-
-        <main class="main-content">
-
-            <header class="topbar">
-                <div>
-                    <p class="breadcrumb">Workspace / Overview</p>
-                </div>
-
-                <div class="topbar-right">
-                    <span class="environment">LOCAL ENVIRONMENT</span>
-                </div>
-            </header>
-
-
-            <section class="page-content">
-
+            <!-- OVERVIEW -->
+            <section class="page-section active" id="page-overview">
                 <div class="welcome-section">
                     <div>
                         <p class="eyebrow">YOUR KNOWLEDGE WORKSPACE</p>
-
                         <h1>Document Intelligence,<br>
                             <span>powered by RAG.</span>
                         </h1>
-
                         <p class="welcome-description">
                             Search, retrieve and understand information
                             from your documents using AI.
                         </p>
+                        <button class="primary-btn" data-navigate="documents">
+                            Add documents <span>→</span>
+                        </button>
                     </div>
-
                     <div class="welcome-decoration">
                         <div class="decoration-circle">R</div>
                     </div>
                 </div>
 
-
                 <div class="section-heading">
                     <div>
                         <h2>Workspace overview</h2>
-                        <p>Your platform at a glance.</p>
+                        <p>Your knowledge platform at a glance.</p>
                     </div>
+                    <button class="secondary-btn" id="refresh-overview">
+                        ↻ Refresh
+                    </button>
                 </div>
-
 
                 <div class="stats-grid">
-
                     <div class="stat-card">
                         <span class="stat-label">Documents</span>
-                        <h3>—</h3>
-                        <p>Knowledge base documents</p>
+                        <h3 id="stat-documents">—</h3>
+                        <p>Indexed documents</p>
                     </div>
-
                     <div class="stat-card">
                         <span class="stat-label">Indexed chunks</span>
-                        <h3>—</h3>
-                        <p>Searchable document segments</p>
+                        <h3 id="stat-chunks">—</h3>
+                        <p>Searchable segments</p>
                     </div>
-
                     <div class="stat-card">
-                        <span class="stat-label">AI queries</span>
-                        <h3>—</h3>
-                        <p>Questions answered</p>
+                        <span class="stat-label">Questions this session</span>
+                        <h3 id="stat-queries">0</h3>
+                        <p>Questions submitted in this session</p>
                     </div>
-
                 </div>
-
 
                 <div class="section-heading">
                     <div>
                         <h2>Platform capabilities</h2>
-                        <p>Explore what the platform will provide.</p>
+                        <p>Explore your RAG workflow.</p>
                     </div>
                 </div>
-
 
                 <div class="features-grid">
-
-                    <div class="feature-card">
+                    <button class="feature-card" data-navigate="documents">
                         <div class="feature-icon">▤</div>
                         <h3>Document management</h3>
-                        <p>
-                            Upload and process documents to build
-                            your searchable knowledge base.
-                        </p>
-                        <span class="feature-status">Coming soon</span>
-                    </div>
-
-                    <div class="feature-card">
+                        <p>Upload and process documents to build your searchable knowledge base.</p>
+                        <span class="feature-link">Explore documents →</span>
+                    </button>
+                    <button class="feature-card" data-navigate="chat">
                         <div class="feature-icon">✧</div>
                         <h3>AI-powered search</h3>
-                        <p>
-                            Ask natural-language questions and
-                            receive context-grounded answers.
-                        </p>
-                        <span class="feature-status">Coming soon</span>
-                    </div>
-
-                    <div class="feature-card">
+                        <p>Ask natural-language questions and receive context-grounded answers.</p>
+                        <span class="feature-link">Open workspace →</span>
+                    </button>
+                    <button class="feature-card" data-navigate="evaluation">
                         <div class="feature-icon">▥</div>
                         <h3>RAG evaluation</h3>
-                        <p>
-                            Inspect retrieval quality, answer
-                            faithfulness and system performance.
-                        </p>
-                        <span class="feature-status">Coming soon</span>
-                    </div>
-
+                        <p>Inspect retrieval quality, answer faithfulness and system performance.</p>
+                        <span class="feature-link">View evaluation →</span>
+                    </button>
                 </div>
-
-                <footer>
-                    Enterprise RAG Intelligence
-                    <span>Version 0.1.0</span>
-                </footer>
-
             </section>
 
-        </main>
+            <!-- DOCUMENTS -->
+            <section class="page-section" id="page-documents">
+                <div class="page-intro">
+                    <p class="eyebrow">KNOWLEDGE MANAGEMENT</p>
+                    <h1>Document Library</h1>
+                    <p>Upload documents and manage your searchable knowledge base.</p>
+                </div>
 
-    </div>
+                <div class="panel upload-panel">
+                    <div>
+                        <h2>Upload a document</h2>
+                        <p class="muted">Supported formats: PDF, DOCX and TXT. Maximum size: 20 MB.</p>
+                    </div>
 
+                    <form id="upload-form">
+                        <label class="upload-zone" for="document-file">
+                            <span class="upload-icon">↑</span>
+                            <strong id="file-label">Choose a document to upload</strong>
+                            <span class="muted">PDF, DOCX or TXT</span>
+                            <input type="file" id="document-file"
+                                   accept=".pdf,.docx,.txt" required>
+                        </label>
+                        <button class="primary-btn" type="submit" id="upload-btn">
+                            Upload and process
+                        </button>
+                    </form>
+                    <div id="upload-message" class="message hidden"></div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Your documents</h2>
+                        <p>Documents currently indexed in Qdrant.</p>
+                    </div>
+                    <button class="secondary-btn" id="refresh-documents">↻ Refresh</button>
+                </div>
+
+                <div class="panel table-panel">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Document</th>
+                                    <th>Type</th>
+                                    <th>Chunks</th>
+                                    <th>Document ID</th>
+                                </tr>
+                            </thead>
+                            <tbody id="documents-table">
+                                <tr><td colspan="4" class="empty-state">Loading documents...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHAT -->
+            <section class="page-section" id="page-chat">
+                <div class="page-intro">
+                    <p class="eyebrow">RETRIEVAL AUGMENTED GENERATION</p>
+                    <h1>AI Workspace</h1>
+                    <p>Ask questions and receive answers grounded in your documents.</p>
+                </div>
+
+                <div class="panel chat-panel">
+                    <div class="chat-toolbar">
+                        <div>
+                            <h2>Document Assistant</h2>
+                            <p class="muted">Answers are generated using retrieved document context.</p>
+                        </div>
+                        <select id="chat-document">
+                            <option value="">All documents</option>
+                        </select>
+                    </div>
+
+                    <div id="chat-messages" class="chat-messages">
+                        <div class="welcome-message">
+                            <div class="feature-icon">✧</div>
+                            <h3>What would you like to know?</h3>
+                            <p>Ask a question about your uploaded documents to get started.</p>
+                        </div>
+                    </div>
+
+                    <form id="chat-form" class="chat-form">
+                        <textarea id="chat-question"
+                            placeholder="Ask a question about your documents..."
+                            rows="2" maxlength="2000" required></textarea>
+                        <button class="primary-btn" id="chat-send" type="submit">
+                            Send ↑
+                        </button>
+                    </form>
+                    <p class="muted chat-hint">Answers are based on available document context. Always verify important information against its sources.</p>
+                </div>
+            </section>
+
+            <!-- EVALUATION -->
+            <section class="page-section" id="page-evaluation">
+                <div class="page-intro">
+                    <p class="eyebrow">SYSTEM PERFORMANCE</p>
+                    <h1>Evaluation Lab</h1>
+                    <p>Run your evaluation dataset and inspect RAG performance.</p>
+                </div>
+
+                <div class="panel evaluation-action">
+                    <div>
+                        <h2>Run RAG evaluation</h2>
+                        <p class="muted">Evaluate retrieval and generation using your configured evaluation dataset.</p>
+                    </div>
+                    <button class="primary-btn" id="run-evaluation">
+                        Run evaluation →
+                    </button>
+                </div>
+
+                <div id="evaluation-message" class="message hidden"></div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Evaluation results</h2>
+                        <p>Latest saved evaluation report.</p>
+                    </div>
+                    <button class="secondary-btn" id="refresh-evaluation">↻ Load report</button>
+                </div>
+
+                <div id="evaluation-results">
+                    <div class="panel empty-state">No evaluation report loaded yet.</div>
+                </div>
+            </section>
+
+            <footer>
+                Enterprise RAG Intelligence
+                <span>Version 0.1.0</span>
+            </footer>
+        </div>
+    </main>
+</div>
 </body>
 </html>
