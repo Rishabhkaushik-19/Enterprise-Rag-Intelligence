@@ -50,7 +50,7 @@ def test_pdf_page_metadata():
 
     document = ParsedDocument(
         document_id="test-pdf",
-        filename="sample.pdf",
+        filename="SampleBusinessReport.pdf",
         file_type="pdf",
         content="",
         pages=[
@@ -102,7 +102,7 @@ def test_page_aware_overlap():
 
     document = ParsedDocument(
         document_id="overlap-test",
-        filename="sample.pdf",
+        filename="SampleBusinessReport.pdf",
         file_type="pdf",
         content="",
         pages=[

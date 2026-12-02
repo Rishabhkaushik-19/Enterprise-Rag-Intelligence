@@ -4,7 +4,7 @@ from app.embeddings.encoder import EmbeddingService
 from app.vectorstore.qdrant_store import QdrantStore
 
 
-DOCUMENT_PATH = "app/data/raw/sample.pdf"
+DOCUMENT_PATH = "app/data/raw/SampleBusinessReport.pdf"
 
 
 def main():

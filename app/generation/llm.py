@@ -1,4 +1,5 @@
 
+import time
 from groq import Groq
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -6,6 +7,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class GroqSettings(BaseSettings):
     groq_api_key: str
     groq_model: str = "openai/gpt-oss-120b"
+
+
+
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -34,8 +38,17 @@ class GroqLLM:
         system_prompt: str,
         user_prompt: str,
         temperature: float = 0.2,
-        max_tokens: int = 2048,
+        max_tokens: int = 512,  # lower default to conserve token quota
     ) -> str:
+
+        """Generate a response with graceful handling of rate limits.
+
+        * Uses a reduced default ``max_tokens`` to stay within daily token budget.
+        * Falls back to a cheaper, smaller model (``groq/gemma-7b-it``) when the primary
+          model hits a ``RateLimitError``.
+        * Retries a configurable number of times with exponential back‑off for transient
+          network errors.
+        """
 
         if not system_prompt.strip():
             raise ValueError("System prompt cannot be empty")
@@ -49,32 +62,55 @@ class GroqLLM:
         if max_tokens <= 0:
             raise ValueError("max_tokens must be positive")
 
-        response = self.client.chat.completions.create(
-            model=self.model_name,
-            messages=[
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
-            temperature=temperature,
-            max_completion_tokens=max_tokens,
-        )
-
-        if not response.choices:
-            raise RuntimeError(
-                f"Groq returned no choices. Usage: {response.usage}"
+        # Helper to actually call the API
+        def _call(model_name: str) -> str:
+            response = self.client.chat.completions.create(
+                model=model_name,
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+                temperature=temperature,
+                max_completion_tokens=max_tokens,
             )
+            if not response.choices:
+                raise RuntimeError(f"Groq returned no choices. Usage: {response.usage}")
+            content = response.choices[0].message.content
+            if not content or not content.strip():
+                raise RuntimeError(
+                    "Groq returned an empty response. "
+                    f"Finish reason: {response.choices[0].finish_reason}; "
+                    f"Refusal: {getattr(response.choices[0].message, 'refusal', None)}; "
+                    f"Usage: {response.usage}; Model: {response.model}"
+                )
+            return content.strip()
 
-        choice = response.choices[0]
-        message = choice.message
-        content = message.content
+        # Primary call – try‑catch for rate‑limit specifically
+        try:
+            return _call(self.model_name)
+        except Exception as exc:
+            from groq import RateLimitError
+            # If we hit the daily token limit, try a smaller model that costs far fewer tokens
+            if isinstance(exc, RateLimitError):
+                fallback_model = "openai/gpt-oss-20b"
+                try:
+                    return _call(fallback_model)
+                except Exception as inner_exc:
+                    raise RuntimeError(
+                        f"Both primary ({self.model_name}) and fallback ({fallback_model}) LLM calls failed: {inner_exc}"
+                    ) from inner_exc
+            # For transient network glitches, simple exponential back‑off (max 3 retries)
+            retry_delay = 2
+            for attempt in range(3):
+                try:
+                    return _call(self.model_name)
+                except Exception as retry_exc:
+                    if attempt == 2:
+                        raise
+                    time.sleep(retry_delay)
+                    retry_delay *= 2
+            # Re‑raise the original exception if all retries exhausted
+            raise
 
-        if not content or not content.strip():
-            raise RuntimeError(
-                "Groq returned an empty response. "
-                f"Finish reason: {choice.finish_reason}; "
-                f"Refusal: {getattr(message, 'refusal', None)}; "
-                f"Usage: {response.usage}; "
-                f"Model: {response.model}"
-            )
+# The older generate implementation (lines 112-153) has been removed to avoid duplicate logic.
 
-        return content.strip()

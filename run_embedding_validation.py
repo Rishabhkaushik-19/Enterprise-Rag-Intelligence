@@ -30,7 +30,7 @@ def cosine_similarity(
 def main():
 
     # Step 1: Load and chunk the actual PDF
-    result = ingest_document("app/data/raw/sample.pdf")
+    result = ingest_document("app/data/raw/SampleBusinessReport.pdf")
 
     document = result["document"]
     chunks = result["chunks"]

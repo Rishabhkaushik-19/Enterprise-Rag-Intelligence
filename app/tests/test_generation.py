@@ -51,7 +51,7 @@ def sample_documents():
             "document_id": "doc-1",
             "page_numbers": [2],
             "metadata": {
-                "filename": "sample.pdf",
+                "filename": "SampleBusinessReport.pdf",
                 "document_id": "doc-1",
                 "page_numbers": [2],
             },
@@ -65,7 +65,7 @@ def sample_documents():
             "document_id": "doc-1",
             "page_numbers": [3],
             "metadata": {
-                "filename": "sample.pdf",
+                "filename": "SampleBusinessReport.pdf",
                 "document_id": "doc-1",
                 "page_numbers": [3],
             },
@@ -84,7 +84,7 @@ def test_context_builder(sample_documents):
 
     assert "Mobile-assisted language learning" in context
 
-    assert source_map["S1"].filename == "sample.pdf"
+    assert source_map["S1"].filename == "SampleBusinessReport.pdf"
     assert source_map["S1"].page_numbers == [2]
 
 
@@ -108,7 +108,7 @@ def test_context_builder_respects_character_limit():
             "text": "A" * 1000,
             "document_id": "doc-1",
             "metadata": {
-                "filename": "sample.pdf",
+                "filename": "SampleBusinessReport.pdf",
             },
         }
     ]
@@ -156,7 +156,7 @@ def test_valid_citation_extraction():
     source_map = {
         "S1": Citation(
             source_id="S1",
-            filename="sample.pdf",
+            filename="SampleBusinessReport.pdf",
             document_id="doc-1",
             page_numbers=[2],
             chunk_id="chunk-1",
@@ -170,7 +170,7 @@ def test_valid_citation_extraction():
 
     assert "[S1]" in answer
     assert len(citations) == 1
-    assert citations[0].filename == "sample.pdf"
+    assert citations[0].filename == "SampleBusinessReport.pdf"
 
 
 def test_invalid_citation_removed():

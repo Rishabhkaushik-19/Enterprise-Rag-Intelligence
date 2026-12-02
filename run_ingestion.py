@@ -6,7 +6,7 @@ from app.ingestion.pipeline import ingest_document
 
 if __name__ == "__main__":
 
-    result = ingest_document("app/data/raw/sample.pdf")
+    result = ingest_document("app/data/raw/SampleBusinessReport.pdf")
 
     print("Document:", result["document"].filename)
     print("Document ID:", result["document"].document_id)
